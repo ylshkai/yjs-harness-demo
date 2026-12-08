@@ -78,6 +78,22 @@ class TerminalContractAlignmentTest {
                 .containsExactlyInAnyOrderElementsOf(map(expectedSchema.get("properties")).keySet());
     }
 
+    @Test
+    void operationRequestFieldsMatchContract() throws Exception {
+        Map<String, Object> contract = loadContract();
+        Map<String, Object> generated = generatedSpec();
+        Map<String, Object> expectedSchema = map(map(map(contract.get("components")).get("schemas"))
+                .get("TerminalOperationRequest"));
+        Map<String, Object> candidate = map(map(generated.get("components")).get("schemas")).values().stream()
+                .map(this::map)
+                .filter(schema -> map(schema.getOrDefault("properties", Map.of()))
+                        .keySet().containsAll(List.of("requestId", "vin")))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("generated TerminalOperationRequest schema not found"));
+        assertThat(map(candidate.get("properties")).keySet())
+                .containsExactlyInAnyOrderElementsOf(map(expectedSchema.get("properties")).keySet());
+    }
+
     private Map<String, Object> generatedSpec() throws Exception {
         String body = rest.getForObject("http://localhost:" + port + "/v3/api-docs", String.class);
         return objectMapper.readValue(body, new TypeReference<>() {

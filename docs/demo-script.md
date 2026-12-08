@@ -92,7 +92,7 @@ Move-Item .harness/latest.json.bak .harness/latest.json
 Copy-Item contracts/openapi/vehicle.v1.yaml contracts/openapi/vehicle.v1.yaml.bak
 (Get-Content contracts/openapi/vehicle.v1.yaml) -replace 'terminalCode:','terminalNo:' |
   Set-Content contracts/openapi/vehicle.v1.yaml
-mvnw.cmd -q -pl services/vehicle-service -am test -Dtest=VehicleContractAlignmentTest
+mvnw.cmd -q -pl services/vehicle-service -am test "-Dtest=VehicleContractAlignmentTest" "-Dsurefire.failIfNoSpecifiedTests=false"
 echo "EXIT=$?"
 Move-Item -Force contracts/openapi/vehicle.v1.yaml.bak contracts/openapi/vehicle.v1.yaml
 ```

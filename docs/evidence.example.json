@@ -1,0 +1,43 @@
+{
+  "task": "IOV-102",
+  "fingerprint": "sha256:replace-with-real-worktree-fingerprint",
+  "generatedAt": "2026-12-08T10:00:00Z",
+  "mode": "full",
+  "commands": [
+    {
+      "cmd": "mvn -B -q test",
+      "exit": 0,
+      "durationSec": 29.4
+    },
+    {
+      "cmd": "python harness/contract_lint.py",
+      "exit": 0,
+      "durationSec": 0.2
+    },
+    {
+      "cmd": "node web/node_modules/typescript/bin/tsc -p web/tsconfig.json",
+      "exit": 0,
+      "durationSec": 1.1
+    }
+  ],
+  "tests": {
+    "run": 23,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "contract": {
+    "specHash": "sha256:replace-with-real-contract-hash"
+  },
+  "changedFiles": [
+    "contracts/openapi/vehicle.v1.yaml",
+    "contracts/examples/vehicle/list.json",
+    "services/vehicle-service/src/main/java/com/sealevel/iov/vehicle/api/VehicleController.java",
+    "web/src/contract-smoke.ts"
+  ],
+  "toolVersions": {
+    "java": "17",
+    "node": "v20.x"
+  },
+  "note": "Sanitized example. Real evidence is written to .harness/evidence/<task>/<fingerprint>.json."
+}

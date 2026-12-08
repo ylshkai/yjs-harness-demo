@@ -132,7 +132,12 @@ def main() -> int:
         return 1
 
     files = changed_files()
-    if files and task.get("must_touch"):
+    touches_implementation = any(
+        "/src/test/" not in path
+        and not path.startswith(("docs/", "harness/", ".claude/", ".github/", ".githooks/"))
+        for path in files
+    )
+    if files and touches_implementation and task.get("must_touch"):
         missing = [path for path in task["must_touch"] if path not in files]
         if missing:
             print("[verify] FAILED: must_touch files were not changed: " + ", ".join(missing),

@@ -225,7 +225,7 @@ pnpm -C web mock        # http://127.0.0.1:4010
 ## 5. 测试与质量
 
 ```bash
-mvnw.cmd -q test          # 21 个测试
+mvnw.cmd -q test          # 23 个测试
 python harness/verify.py  # 同一批 + 契约 lint + 前端 typecheck
 ```
 

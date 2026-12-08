@@ -85,6 +85,22 @@ class VehicleContractAlignmentTest {
                 .containsExactlyInAnyOrderElementsOf(map(expectedSchema.get("properties")).keySet());
     }
 
+    @Test
+    void bindRequestFieldsMatchContract() throws Exception {
+        Map<String, Object> contract = loadContract();
+        Map<String, Object> generated = generatedSpec();
+        Map<String, Object> expectedSchema = map(map(map(contract.get("components")).get("schemas"))
+                .get("BindTerminalRequest"));
+        Map<String, Object> candidate = map(map(generated.get("components")).get("schemas")).values().stream()
+                .map(this::map)
+                .filter(schema -> map(schema.getOrDefault("properties", Map.of()))
+                        .keySet().equals(java.util.Set.of("terminalCode")))
+                .findFirst()
+                .orElseThrow(() -> new AssertionError("generated BindTerminalRequest schema not found"));
+        assertThat(map(candidate.get("properties")).keySet())
+                .containsExactlyInAnyOrderElementsOf(map(expectedSchema.get("properties")).keySet());
+    }
+
     private Map<String, Object> generatedSpec() throws Exception {
         String body = rest.getForObject("http://localhost:" + port + "/v3/api-docs", String.class);
         return objectMapper.readValue(body, new TypeReference<>() {
