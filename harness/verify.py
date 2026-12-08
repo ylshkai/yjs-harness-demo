@@ -27,6 +27,9 @@ def maven_command() -> list[str]:
     explicit = os.environ.get("MAVEN_CMD")
     if explicit:
         return [explicit]
+    found = shutil.which("mvn")
+    if found:
+        return [found]
     if os.name == "nt":
         wrapper = ROOT / "mvnw.cmd"
         if wrapper.exists():
@@ -34,10 +37,7 @@ def maven_command() -> list[str]:
     wrapper = ROOT / "mvnw"
     if wrapper.exists():
         return [str(wrapper)]
-    found = shutil.which("mvn")
-    if not found:
-        raise RuntimeError("mvn/mvnw not found. Install Maven or set MAVEN_CMD.")
-    return [found]
+    raise RuntimeError("mvn/mvnw not found. Install Maven or set MAVEN_CMD.")
 
 
 def run(command: list[str], label: str) -> dict:
@@ -149,6 +149,7 @@ def main() -> int:
         mvn = maven_command()
         commands.append(run([*mvn, "-B", "-q", "test"], "maven test"))
         commands.append(run_optional_python("contract_lint.py", "contract lint"))
+        commands.append(run_optional_python("check_generated.py", "generated client freshness"))
 
         tsc = ROOT / "web" / "node_modules" / "typescript" / "bin" / "tsc"
         if not tsc.exists():
