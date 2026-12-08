@@ -1,0 +1,304 @@
+openapi: 3.0.3
+info:
+  title: iov-harness terminal-service API
+  version: 1.0.0
+  description: >
+    Terminal inventory and idempotent bind/unbind operations. Internal endpoints are
+    only called by vehicle-service.
+servers:
+  - url: http://localhost:8081
+tags:
+  - name: terminals
+    description: Public terminal query API
+  - name: internal
+    description: Service-to-service API
+paths:
+  /api/v1/terminals:
+    get:
+      tags: [terminals]
+      operationId: listTerminals
+      summary: List terminals
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [AVAILABLE, BOUND, DISABLED]
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Page of terminals
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponsePageTerminal'
+              examples:
+                page:
+                  externalValue: ../examples/terminal/list.json
+        '400':
+          $ref: '#/components/responses/BadRequest'
+  /api/v1/terminals/{code}:
+    get:
+      tags: [terminals]
+      operationId: getTerminal
+      summary: Get a terminal by code
+      parameters:
+        - $ref: '#/components/parameters/TerminalCode'
+      responses:
+        '200':
+          description: Terminal detail
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseTerminal'
+              examples:
+                detail:
+                  externalValue: ../examples/terminal/detail.json
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /internal/v1/terminals/{code}/bind:
+    post:
+      tags: [internal]
+      operationId: bindTerminalInternal
+      summary: Bind a terminal to a vehicle (idempotent by requestId)
+      parameters:
+        - $ref: '#/components/parameters/TerminalCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TerminalOperationRequest'
+      responses:
+        '200':
+          description: Terminal bound
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseTerminalOperation'
+              examples:
+                bound:
+                  externalValue: ../examples/terminal/bind-success.json
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /internal/v1/terminals/{code}/unbind:
+    post:
+      tags: [internal]
+      operationId: unbindTerminalInternal
+      summary: Unbind a terminal from a vehicle (idempotent by requestId)
+      parameters:
+        - $ref: '#/components/parameters/TerminalCode'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TerminalOperationRequest'
+      responses:
+        '200':
+          description: Terminal unbound
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseTerminalOperation'
+              examples:
+                unbound:
+                  externalValue: ../examples/terminal/unbind-success.json
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+components:
+  parameters:
+    TerminalCode:
+      name: code
+      in: path
+      required: true
+      schema:
+        type: string
+        minLength: 1
+        maxLength: 64
+    RequestId:
+      name: X-Request-Id
+      in: header
+      required: false
+      description: Trace id propagated from vehicle-service.
+      schema:
+        type: string
+  responses:
+    BadRequest:
+      description: Invalid request
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    NotFound:
+      description: Terminal not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+    Conflict:
+      description: Terminal unavailable or idempotency conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+  schemas:
+    TerminalOperationRequest:
+      type: object
+      required: [requestId, vin]
+      properties:
+        requestId:
+          type: string
+          minLength: 1
+          maxLength: 128
+          example: bind:VIN-DEMO-0001:2f6d3a8e-7c1b-4a6f-9f3c-2f6d3a8e7c1b
+        vin:
+          type: string
+          minLength: 1
+          maxLength: 32
+          example: VIN-DEMO-0001
+    Terminal:
+      type: object
+      required: [id, code, simCode, model, protocol, status, vehicleVin, bindVehicleStatus, updatedAt]
+      properties:
+        id:
+          type: integer
+          format: int64
+        code:
+          type: string
+        simCode:
+          type: string
+          nullable: true
+        model:
+          type: string
+          nullable: true
+        protocol:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum: [AVAILABLE, BOUND, DISABLED]
+        vehicleVin:
+          type: string
+          nullable: true
+        bindVehicleStatus:
+          type: integer
+          enum: [0, 1]
+        updatedAt:
+          type: string
+          format: date-time
+    TerminalOperation:
+      type: object
+      required: [requestId, terminalCode, vin, status, replayed]
+      properties:
+        requestId:
+          type: string
+        terminalCode:
+          type: string
+        vin:
+          type: string
+        status:
+          type: string
+          enum: [BOUND, UNBOUND]
+        replayed:
+          type: boolean
+    ApiResponseTerminal:
+      type: object
+      required: [code, message, data, traceId, timestamp]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/Terminal'
+        traceId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    ApiResponsePageTerminal:
+      type: object
+      required: [code, message, data, traceId, timestamp]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/PageTerminal'
+        traceId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    PageTerminal:
+      type: object
+      required: [content, total, page, size]
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/Terminal'
+        total:
+          type: integer
+          format: int64
+        page:
+          type: integer
+        size:
+          type: integer
+    ApiResponseTerminalOperation:
+      type: object
+      required: [code, message, data, traceId, timestamp]
+      properties:
+        code:
+          type: string
+        message:
+          type: string
+        data:
+          $ref: '#/components/schemas/TerminalOperation'
+        traceId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time
+    ApiError:
+      type: object
+      required: [code, message, data, traceId, timestamp]
+      properties:
+        code:
+          type: string
+          example: T0409
+        message:
+          type: string
+        data:
+          type: object
+          nullable: true
+        traceId:
+          type: string
+        timestamp:
+          type: string
+          format: date-time

@@ -1,0 +1,13 @@
+{
+  "code": "0",
+  "message": "ok",
+  "data": {
+    "requestId": "unbind:VIN-DEMO-0001:demo-unbind-1",
+    "terminalCode": "T-1001",
+    "vin": "VIN-DEMO-0001",
+    "status": "UNBOUND",
+    "replayed": false
+  },
+  "traceId": "trace-demo-terminal-unbind",
+  "timestamp": "2026-12-08T10:06:00Z"
+}

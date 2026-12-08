@@ -1,0 +1,41 @@
+# Error code catalog. Codes are append-only; existing semantics never change.
+errors:
+  - code: "0"
+    http: 200
+    message: ok
+  - code: A0400
+    http: 400
+    message: 参数校验失败
+  - code: A0408
+    http: 409
+    message: 幂等键已用于不同请求
+  - code: A0409
+    http: 409
+    message: 相同幂等键的请求正在处理中
+  - code: A0503
+    http: 503
+    message: 下游服务不可用
+  - code: A9999
+    http: 500
+    message: 系统内部错误
+  - code: V0404
+    http: 404
+    message: 车辆不存在
+  - code: V0409
+    http: 409
+    message: 车辆已绑定终端
+  - code: V0410
+    http: 409
+    message: 车辆未绑定终端
+  - code: V0411
+    http: 409
+    message: 车辆当前状态不允许该操作
+  - code: T0404
+    http: 404
+    message: 终端不存在
+  - code: T0409
+    http: 409
+    message: 终端不可用或已被占用
+  - code: T0410
+    http: 409
+    message: 终端绑定信息不一致

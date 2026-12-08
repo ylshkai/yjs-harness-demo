@@ -1,0 +1,61 @@
+{
+  "code": "0",
+  "message": "ok",
+  "data": {
+    "content": [
+      {
+        "id": 1,
+        "vin": "VIN-DEMO-0001",
+        "machineCode": "MC-0001",
+        "model": "轻卡 4.5T",
+        "saleStatus": "SOLD",
+        "serviceStatus": "HAS_OPENED",
+        "terminalCode": null,
+        "terminalBindStatus": "UNBOUND",
+        "onlineStatus": 1,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "vin": "VIN-DEMO-0002",
+        "machineCode": "MC-0002",
+        "model": "冷藏车 6.8T",
+        "saleStatus": "UNSOLD",
+        "serviceStatus": "NOT_OPEN",
+        "terminalCode": null,
+        "terminalBindStatus": "UNBOUND",
+        "onlineStatus": 0,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      },
+      {
+        "id": 3,
+        "vin": "VIN-DEMO-0003",
+        "machineCode": "MC-0003",
+        "model": "牵引车 49T",
+        "saleStatus": "SOLD",
+        "serviceStatus": "HAS_OPENED",
+        "terminalCode": "T-1003",
+        "terminalBindStatus": "BOUND",
+        "onlineStatus": 1,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      },
+      {
+        "id": 4,
+        "vin": "VIN-DEMO-0004",
+        "machineCode": "MC-0004",
+        "model": "自卸车 31T",
+        "saleStatus": "SOLD",
+        "serviceStatus": "SUSPENDED",
+        "terminalCode": null,
+        "terminalBindStatus": "UNBOUND",
+        "onlineStatus": 0,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      }
+    ],
+    "total": 4,
+    "page": 0,
+    "size": 20
+  },
+  "traceId": "trace-demo-vehicle-list",
+  "timestamp": "2026-12-08T10:00:00Z"
+}

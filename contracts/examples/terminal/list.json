@@ -1,0 +1,57 @@
+{
+  "code": "0",
+  "message": "ok",
+  "data": {
+    "content": [
+      {
+        "id": 1,
+        "code": "T-1001",
+        "simCode": "8986000000001001",
+        "model": "JT808-4G",
+        "protocol": "GB6",
+        "status": "AVAILABLE",
+        "vehicleVin": null,
+        "bindVehicleStatus": 0,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      },
+      {
+        "id": 2,
+        "code": "T-1002",
+        "simCode": "8986000000001002",
+        "model": "JT808-4G",
+        "protocol": "GB6",
+        "status": "AVAILABLE",
+        "vehicleVin": null,
+        "bindVehicleStatus": 0,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      },
+      {
+        "id": 3,
+        "code": "T-1003",
+        "simCode": "8986000000001003",
+        "model": "GB32960-5G",
+        "protocol": "GB6",
+        "status": "BOUND",
+        "vehicleVin": "VIN-DEMO-0003",
+        "bindVehicleStatus": 1,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      },
+      {
+        "id": 4,
+        "code": "T-1004",
+        "simCode": "8986000000001004",
+        "model": "JT808-4G",
+        "protocol": "GB4",
+        "status": "DISABLED",
+        "vehicleVin": null,
+        "bindVehicleStatus": 0,
+        "updatedAt": "2026-12-08T10:00:00Z"
+      }
+    ],
+    "total": 4,
+    "page": 0,
+    "size": 20
+  },
+  "traceId": "trace-demo-terminal-list",
+  "timestamp": "2026-12-08T10:00:00Z"
+}

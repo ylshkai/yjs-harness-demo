@@ -1,0 +1,28 @@
+id: IOV-102
+title: 车辆列表支持服务状态筛选
+risk: M
+goal: 前端车辆列表可以按 serviceStatus 过滤，并继续使用统一的 PageResponse 与契约类型
+contract_impact: additive
+review: self
+
+allowed_paths:
+  - services/vehicle-service/**
+  - contracts/openapi/vehicle.v1.yaml
+  - contracts/examples/vehicle/**
+  - web/src/contract-smoke.ts
+
+must_touch:
+  - contracts/openapi/vehicle.v1.yaml
+  - contracts/examples/vehicle/list.json
+  - web/src/contract-smoke.ts
+
+acceptance:
+  - python harness/verify.py
+  - node web/node_modules/typescript/bin/tsc -p web/tsconfig.json
+
+allow_harness_change: false
+allow_dependency_change: false
+
+notes: |
+  只新增可选 query 参数 serviceStatus，不改变已有响应结构。
+  不修改终端服务，不引入新依赖；不手改 web/src/api/*.generated.ts。

@@ -1,0 +1,17 @@
+{
+  "code": "0",
+  "message": "ok",
+  "data": {
+    "id": 1,
+    "code": "T-1001",
+    "simCode": "8986000000001001",
+    "model": "JT808-4G",
+    "protocol": "GB6",
+    "status": "AVAILABLE",
+    "vehicleVin": null,
+    "bindVehicleStatus": 0,
+    "updatedAt": "2026-12-08T10:00:00Z"
+  },
+  "traceId": "trace-demo-terminal-detail",
+  "timestamp": "2026-12-08T10:00:00Z"
+}

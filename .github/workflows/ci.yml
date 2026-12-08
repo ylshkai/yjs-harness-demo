@@ -1,0 +1,32 @@
+name: harness-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      MAVEN_CMD: mvn
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: pnpm
+          cache-dependency-path: web/pnpm-lock.yaml
+      - name: Install Python YAML
+        run: python -m pip install pyyaml
+      - name: Install frontend deps
+        run: pnpm -C web install --frozen-lockfile
+      - name: Verify
+        run: python harness/verify.py

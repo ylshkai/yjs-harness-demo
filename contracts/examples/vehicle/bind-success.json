@@ -1,0 +1,18 @@
+{
+  "code": "0",
+  "message": "ok",
+  "data": {
+    "id": 1,
+    "vin": "VIN-DEMO-0001",
+    "machineCode": "MC-0001",
+    "model": "轻卡 4.5T",
+    "saleStatus": "SOLD",
+    "serviceStatus": "HAS_OPENED",
+    "terminalCode": "T-1001",
+    "terminalBindStatus": "BOUND",
+    "onlineStatus": 1,
+    "updatedAt": "2026-12-08T10:05:00Z"
+  },
+  "traceId": "trace-demo-bind",
+  "timestamp": "2026-12-08T10:05:00Z"
+}
