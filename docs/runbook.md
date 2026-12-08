@@ -25,6 +25,9 @@ Windows 一键启动：
 powershell -ExecutionPolicy Bypass -File scripts/start-local.ps1
 ```
 
+> 请在普通交互式 PowerShell 窗口运行；从 CI/一次性 shell 调用时，某些环境会在父进程退出时
+> 一并结束子进程。此时改用两个独立窗口分别 `java -jar`。
+
 停止：`Ctrl+C` 对应窗口，或 `Get-Process java | Stop-Process`（确认没有别的 Java 进程）。
 
 ## 健康检查

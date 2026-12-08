@@ -165,9 +165,10 @@ echo '{"tool_name":"Write","tool_input":{"file_path":"services/vehicle-service/s
 
 1. `mvn test`（两个服务；Surefire XML 计数）。
 2. `python harness/contract_lint.py`（operationId、200、Idempotency-Key、examples 存在且合法）。
-3. `node .../tsc -p web/tsconfig.json`（前端消费者类型检查）。
-4. 密钥扫描（简单规则；CI 可替换为 gitleaks）。
-5. 写 `.harness/latest.json` 与 `.harness/evidence/<task>/<fingerprint>.json`。
+3. `python harness/check_generated.py`（`contract:gen` 后生成的 TS 是否与 spec 一致）。
+4. `node .../tsc -p web/tsconfig.json`（前端消费者类型检查）。
+5. 密钥扫描（简单规则；CI 可替换为 gitleaks）。
+6. 写 `.harness/latest.json` 与 `.harness/evidence/<task>/<fingerprint>.json`。
 
 **工具缺失 = 失败**。不会因为 `mvn`/`tsc` 找不到就判绿。
 
@@ -282,7 +283,7 @@ iov-harness/
 | 复核 | 按风险分级 | 每个任务都多 Agent |
 | 事务 | 本地事务 + 远程调用外置 + 幂等/补偿 | 假装分布式事务不存在 |
 
-更完整的设计推导见 [`../harness-design/README.md`](../harness-design/README.md)（工作区内的设计稿）。
+更完整的设计推导见 [`docs/design.md`](docs/design.md)（两页版）与 [`docs/adr/001-terminal-binding.md`](docs/adr/001-terminal-binding.md)。
 
 ---
 
