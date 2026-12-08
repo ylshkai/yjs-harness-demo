@@ -17,6 +17,8 @@ def _git(*args: str) -> bytes:
 
 def fingerprint() -> str:
     digest = hashlib.sha256()
+    # Bind evidence to the committed baseline as well as the working tree.
+    digest.update(_git("rev-parse", "HEAD"))
     digest.update(_git("diff", "HEAD", "--binary"))
     digest.update(_git("diff", "--cached", "--binary"))
     untracked = _git("ls-files", "--others", "--exclude-standard").decode(
