@@ -122,6 +122,7 @@ echo '{}' | python harness/evidence.py
 
 | 现象 | 处理 |
 |---|---|
+| IDEA 报 `-source 8 中不支持 记录` | Project SDK/Language level 改 17；Maven 面板 Reload；Compiler bytecode target 改 17；仍不行删除 `.idea/` 重开 |
 | `mvnw` 下载失败 | 安装 Maven 3.9.x，设置 `MAVEN_CMD`，或用本机 `mvn` |
 | `mvn` 权限拒绝 `.m2` | 设置 `MAVEN_OPTS=-Dmaven.repo.local=<仓库内可写目录>` |
 | `web/node_modules/typescript` 不存在 | `pnpm -C web install` |

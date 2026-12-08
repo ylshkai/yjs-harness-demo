@@ -64,6 +64,25 @@ mvnw.cmd -q -DskipTests package
 > 没有 Maven Wrapper 下载权限时，用本机 `mvn` 代替。
 > 公司网络需要镜像时，在 `~/.m2/settings.xml` 配自己的 mirror；仓库不绑定私有源。
 
+### 在 IntelliJ IDEA 里启动
+
+本项目使用 Java 17。若 IDEA 报：
+
+```text
+java: -source 8 中不支持 记录
+（请使用 -source 16 或更高版本以启用 记录）
+```
+
+说明 IDEA 的模块编译级别还是 8（不是代码问题）。按顺序处理：
+
+1. `File → Project Structure → Project`：SDK 选 JDK 17，Language level 选 17。
+2. Maven 工具窗口 → `Reload All Maven Projects`。  
+   POM 已显式声明 `maven.compiler.source/target/release=17`，reload 后模块级别会更新。
+3. `Settings → Build, Execution, Deployment → Compiler → Java Compiler`：  
+   Project bytecode version 选 17；如果模块有覆盖，逐个改成 17。
+4. 仍然不行：关闭 IDEA，删除 `.idea/`（已被 gitignore），重新 `Open` 根目录并导入 Maven 项目。
+5. 最稳的验证方式：用终端 `mvnw.cmd -q test`，不依赖 IDEA 的构建配置。
+
 ### 启动两个服务
 
 ```bash
