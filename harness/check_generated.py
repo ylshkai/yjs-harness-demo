@@ -33,9 +33,11 @@ def pnpm_command() -> list[str]:
 
 
 def main() -> int:
+    env = os.environ.copy()
+    env["PATH"] = str(Path(node()).parent) + os.pathsep + env.get("PATH", "")
     result = subprocess.run(
         [*pnpm_command(), "-C", "web", "contract:gen"],
-        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace"
+        cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", env=env
     )
     if result.returncode != 0:
         print(result.stdout[-2000:])
