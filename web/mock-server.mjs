@@ -15,6 +15,7 @@ function example(group, name) {
 const routes = [
   { method: "GET", test: (url) => url.pathname === "/api/v1/vehicles", body: () => example("vehicle", "list.json") },
   { method: "GET", test: (url) => /^\/api\/v1\/vehicles\/[^/]+$/.test(url.pathname), body: () => example("vehicle", "detail.json") },
+  { method: "PUT", test: (url) => /^\/api\/v1\/vehicles\/[^/]+$/.test(url.pathname), body: () => example("vehicle", "create-success.json") },
   { method: "PUT", test: (url) => /^\/api\/v1\/vehicles\/[^/]+\/terminal$/.test(url.pathname), body: () => example("vehicle", "bind-success.json") },
   { method: "DELETE", test: (url) => /^\/api\/v1\/vehicles\/[^/]+\/terminal$/.test(url.pathname), body: () => example("vehicle", "unbind-success.json") },
   { method: "GET", test: (url) => url.pathname === "/api/v1/terminals", body: () => example("terminal", "list.json") },

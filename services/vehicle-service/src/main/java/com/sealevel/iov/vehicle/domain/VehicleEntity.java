@@ -98,4 +98,24 @@ public class VehicleEntity {
     public Instant getUpdatedAt() {
         return updatedAt;
     }
+
+    public static VehicleEntity create(String vin,
+                                       String machineCode,
+                                       String model,
+                                       SaleStatus saleStatus,
+                                       ServiceStatus serviceStatus,
+                                       Instant now) {
+        VehicleEntity vehicle = new VehicleEntity();
+        vehicle.vin = vin;
+        vehicle.machineCode = machineCode;
+        vehicle.model = model;
+        vehicle.saleStatus = saleStatus;
+        vehicle.serviceStatus = serviceStatus;
+        vehicle.terminalCode = null;
+        vehicle.terminalBindStatus = VehicleTerminalStatus.UNBOUND;
+        vehicle.onlineStatus = 0;
+        vehicle.version = 0;
+        vehicle.updatedAt = now;
+        return vehicle;
+    }
 }

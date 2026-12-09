@@ -15,7 +15,8 @@ public enum ErrorCode {
 
     TERMINAL_NOT_FOUND("T0404", 404, "终端不存在"),
     TERMINAL_UNAVAILABLE("T0409", 409, "终端不可用或已被占用"),
-    TERMINAL_BIND_CONFLICT("T0410", 409, "终端绑定信息不一致");
+    TERMINAL_BIND_CONFLICT("T0410", 409, "终端绑定信息不一致"),
+    VEHICLE_ALREADY_EXISTS("V0408", 409, "车辆已存在且数据不一致");
 
     private final String code;
     private final int httpStatus;

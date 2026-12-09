@@ -1,0 +1,18 @@
+{
+  "code": "0",
+  "message": "ok",
+  "data": {
+    "id": 5,
+    "vin": "VIN-DEMO-0005",
+    "machineCode": "MC-0005",
+    "model": "轻卡 4.5T",
+    "saleStatus": "SOLD",
+    "serviceStatus": "NOT_OPEN",
+    "terminalCode": null,
+    "terminalBindStatus": "UNBOUND",
+    "onlineStatus": 0,
+    "updatedAt": "2026-12-09T10:00:00Z"
+  },
+  "traceId": "trace-demo-create-vehicle",
+  "timestamp": "2026-12-09T10:00:00Z"
+}

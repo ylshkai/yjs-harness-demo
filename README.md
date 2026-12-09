@@ -220,7 +220,7 @@ echo '{}' | python harness/evidence.py; echo "EXIT=$?"
 - `acceptance`：验收命令
 - `allow_harness_change` / `allow_dependency_change`：默认 false
 
-当前任务 `IOV-102` 是“车辆列表支持服务状态筛选”（additive，M 级）。
+当前任务 `IOV-103` 是“新增车辆接口”（additive，M 级）。
 
 ### 4.2 OpenAPI
 
@@ -245,7 +245,7 @@ pnpm -C web mock        # http://127.0.0.1:4010
 ## 5. 测试与质量
 
 ```bash
-mvnw.cmd -q test          # 23 个测试
+mvnw.cmd -q test          # 33 个测试
 python harness/verify.py  # 同一批 + 契约 lint + 前端 typecheck
 ```
 

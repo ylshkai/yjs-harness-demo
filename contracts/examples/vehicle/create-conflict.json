@@ -1,0 +1,7 @@
+{
+  "code": "V0408",
+  "message": "车辆已存在且数据不一致",
+  "data": null,
+  "traceId": "trace-demo-create-conflict",
+  "timestamp": "2026-12-09T10:00:00Z"
+}

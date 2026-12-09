@@ -112,4 +112,8 @@ public interface VehicleRepository extends JpaRepository<VehicleEntity, Long> {
                      @Param("bound") VehicleTerminalStatus bound,
                      @Param("unbinding") VehicleTerminalStatus unbinding,
                      @Param("now") Instant now);
+
+    boolean existsByVin(String vin);
+
+    boolean existsByMachineCode(String machineCode);
 }

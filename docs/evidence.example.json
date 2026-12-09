@@ -1,5 +1,5 @@
 {
-  "task": "IOV-102",
+  "task": "IOV-103",
   "fingerprint": "sha256:replace-with-real-worktree-fingerprint",
   "generatedAt": "2026-12-08T10:00:00Z",
   "mode": "full",
@@ -21,7 +21,7 @@
     }
   ],
   "tests": {
-    "run": 23,
+    "run": 33,
     "failures": 0,
     "errors": 0,
     "skipped": 0

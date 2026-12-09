@@ -28,7 +28,7 @@ python harness/context.py
 
 展示：
 
-- 当前任务 `IOV-102`，risk M，contract additive；
+- 当前任务 `IOV-103`，risk M，contract additive；
 - 4 条 allowed_paths；
 - evidence 状态。
 

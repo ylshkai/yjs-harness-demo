@@ -7,6 +7,10 @@ type VehiclePage =
   vehiclePaths["/api/v1/vehicles"]["get"]["responses"][200]["content"]["application/json"];
 type TerminalPage =
   terminalPaths["/api/v1/terminals"]["get"]["responses"][200]["content"]["application/json"];
+type CreateVehicleRequest =
+  vehiclePaths["/api/v1/vehicles/{vin}"]["put"]["requestBody"]["content"]["application/json"];
+type CreateVehicleResponse =
+  vehiclePaths["/api/v1/vehicles/{vin}"]["put"]["responses"][201]["content"]["application/json"];
 
 const vehicleDetail: VehicleDetail = {
   code: "0",
@@ -65,6 +69,32 @@ const terminalPage: TerminalPage = {
   },
 };
 
+const createRequest: CreateVehicleRequest = {
+  machineCode: "MC-0005",
+  model: "轻卡 4.5T",
+  saleStatus: "SOLD",
+  serviceStatus: "NOT_OPEN",
+};
+
+const createResponse: CreateVehicleResponse = {
+  code: "0",
+  message: "ok",
+  traceId: "contract-smoke",
+  timestamp: "2026-12-09T10:00:00Z",
+  data: {
+    id: 5,
+    vin: "VIN-DEMO-0005",
+    machineCode: "MC-0005",
+    model: "轻卡 4.5T",
+    saleStatus: "SOLD",
+    serviceStatus: "NOT_OPEN",
+    terminalCode: null,
+    terminalBindStatus: "UNBOUND",
+    onlineStatus: 0,
+    updatedAt: "2026-12-09T10:00:00Z",
+  },
+};
+
 // If the contract renames terminalCode or changes its nullability, this file
 // stops type-checking before the backend change can merge.
 export const contractSmoke = {
@@ -73,4 +103,6 @@ export const contractSmoke = {
   bindStatus: vehicleDetail.data.terminalBindStatus,
   firstVehicle: vehiclePage.data.content[0]?.vin,
   firstTerminal: terminalPage.data.content[0]?.code,
+  createMachineCode: createRequest.machineCode,
+  createdVin: createResponse.data.vin,
 } as const;

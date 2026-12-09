@@ -69,6 +69,42 @@ paths:
                   externalValue: ../examples/vehicle/detail.json
         '404':
           $ref: '#/components/responses/NotFound'
+    put:
+      tags: [vehicles]
+      operationId: createVehicle
+      summary: Create a vehicle by VIN
+      parameters:
+        - $ref: '#/components/parameters/Vin'
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVehicleRequest'
+      responses:
+        '201':
+          description: Vehicle created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseVehicle'
+              examples:
+                created:
+                  externalValue: ../examples/vehicle/create-success.json
+        '200':
+          description: Vehicle already exists with the same data
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiResponseVehicle'
+              examples:
+                replayed:
+                  externalValue: ../examples/vehicle/create-success.json
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /api/v1/vehicles/{vin}/terminal:
     put:
       tags: [vehicles]
@@ -325,3 +361,27 @@ components:
         timestamp:
           type: string
           format: date-time
+    CreateVehicleRequest:
+      type: object
+      required: [ machineCode, model, saleStatus, serviceStatus ]
+      properties:
+        machineCode:
+          type: string
+          minLength: 1
+          maxLength: 32
+          pattern: '^[A-Z0-9-]+$'
+        model:
+          type: string
+          minLength: 1
+          maxLength: 64
+        saleStatus:
+          type: string
+          enum: [ SOLD, UNSOLD ]
+        serviceStatus:
+          type: string
+          enum: [ NOT_OPEN, HAS_OPENED, SUSPENDED, EXPIRE ]
+      example:
+        machineCode: MC-0005
+        model: 轻卡 4.5T
+        saleStatus: SOLD
+        serviceStatus: NOT_OPEN

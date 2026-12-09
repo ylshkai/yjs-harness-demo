@@ -30,7 +30,8 @@ export interface paths {
         };
         /** Get a vehicle by VIN */
         get: operations["getVehicle"];
-        put?: never;
+        /** Create a vehicle by VIN */
+        put: operations["createVehicle"];
         post?: never;
         delete?: never;
         options?: never;
@@ -151,6 +152,22 @@ export interface components {
             /** Format: date-time */
             timestamp: string;
         };
+        /**
+         * @example {
+         *       "machineCode": "MC-0005",
+         *       "model": "轻卡 4.5T",
+         *       "saleStatus": "SOLD",
+         *       "serviceStatus": "NOT_OPEN"
+         *     }
+         */
+        CreateVehicleRequest: {
+            machineCode: string;
+            model: string;
+            /** @enum {string} */
+            saleStatus: "SOLD" | "UNSOLD";
+            /** @enum {string} */
+            serviceStatus: "NOT_OPEN" | "HAS_OPENED" | "SUSPENDED" | "EXPIRE";
+        };
     };
     responses: {
         /** @description Invalid request */
@@ -247,6 +264,46 @@ export interface operations {
                 };
             };
             404: components["responses"]["NotFound"];
+        };
+    };
+    createVehicle: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Client-generated idempotency key. Reuse it when retrying the same user action. */
+                "Idempotency-Key": components["parameters"]["IdempotencyKey"];
+            };
+            path: {
+                vin: components["parameters"]["Vin"];
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateVehicleRequest"];
+            };
+        };
+        responses: {
+            /** @description Vehicle already exists with the same data */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseVehicle"];
+                };
+            };
+            /** @description Vehicle created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseVehicle"];
+                };
+            };
+            400: components["responses"]["BadRequest"];
+            409: components["responses"]["Conflict"];
         };
     };
     bindTerminal: {

@@ -5,10 +5,15 @@ import com.sealevel.iov.common.BusinessException;
 import com.sealevel.iov.common.ErrorCode;
 import com.sealevel.iov.common.PageResponse;
 import com.sealevel.iov.vehicle.application.VehicleBindingService;
+import com.sealevel.iov.vehicle.application.VehicleCommandService;
+import com.sealevel.iov.vehicle.application.VehicleCreateResult;
 import com.sealevel.iov.vehicle.application.VehicleQueryService;
 import com.sealevel.iov.vehicle.domain.ServiceStatus;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -28,10 +33,14 @@ public class VehicleController {
 
     private final VehicleQueryService queryService;
     private final VehicleBindingService bindingService;
+    private final VehicleCommandService commandService;
 
-    public VehicleController(VehicleQueryService queryService, VehicleBindingService bindingService) {
+    public VehicleController(VehicleQueryService queryService,
+                             VehicleBindingService bindingService,
+                             VehicleCommandService commandService) {
         this.queryService = queryService;
         this.bindingService = bindingService;
+        this.commandService = commandService;
     }
 
     @Operation(operationId = "listVehicles")
@@ -47,6 +56,26 @@ public class VehicleController {
     @GetMapping("/{vin}")
     public ApiResponse<VehicleView> get(@PathVariable String vin) {
         return ApiResponse.ok(queryService.get(vin));
+    }
+
+    @Operation(operationId = "createVehicle")
+    @ApiResponses({
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "201", description = "Vehicle created"),
+            @io.swagger.v3.oas.annotations.responses.ApiResponse(
+                    responseCode = "200", description = "Vehicle already exists with the same data")
+    })
+    @PutMapping("/{vin}")
+    public ResponseEntity<ApiResponse<VehicleView>> createOrGet(
+            @PathVariable String vin,
+            @RequestHeader("Idempotency-Key") String idempotencyKey,
+            @Valid @RequestBody CreateVehicleRequest request) {
+        if (idempotencyKey.isBlank()) {
+            throw new BusinessException(ErrorCode.INVALID_PARAM, "Idempotency-Key must not be blank");
+        }
+        VehicleCreateResult result = commandService.createOrGet(vin, request);
+        HttpStatus status = result.created() ? HttpStatus.CREATED : HttpStatus.OK;
+        return ResponseEntity.status(status).body(ApiResponse.ok(result.view()));
     }
 
     @Operation(operationId = "listTerminalHistory")

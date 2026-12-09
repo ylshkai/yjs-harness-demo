@@ -39,3 +39,6 @@ errors:
   - code: T0410
     http: 409
     message: 终端绑定信息不一致
+  - code: V0408
+    http: 409
+    message: 车辆已存在且数据不一致
